@@ -1,1 +1,4 @@
 .vagrant/
+private_keys/
+vault_pass.txt
+*.key.rsa
