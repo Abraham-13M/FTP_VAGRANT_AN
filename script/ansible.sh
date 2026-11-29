@@ -4,7 +4,7 @@ set -xeu
 
 # Instalar Ansible
 apt-get update
-apt-get install -y ansible ansible-lint whois
+apt-get install -y ansible ansible-lint whois dnsutils curl
 
 cd /home/vagrant
 
@@ -27,7 +27,8 @@ cp -vrf /vagrant/dns .
 chown vagrant:vagrant ansible.cfg inventory.yml requirements.yml
 chown -R vagrant:vagrant dns
 
-# cp -vrf /vagrant/web .
+ cp -vrf /vagrant/web .
+ chown -R vagrant:vagrant web
 # cp -vrf /vagrant/ftp .
 
 # ansible-galaxy collection install -r requirements.yml
