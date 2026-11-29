@@ -40,3 +40,23 @@ Desde el nodo controlador ejecuto `ansible-inventory --graph` para comprobar que
 Después ejecuto `ansible all -m ping` para comprobar la conexión con los servidores. Como se puede observar, los dos devuelven pong, por lo que la conexión funciona correctamente.
 
 ![Comprobación de Ansible](capturas/03-ansible-ping.png)
+
+## Provisionamiento del servidor DNS
+
+Para configurar el servidor DNS he utilizado BIND9. Dentro de la carpeta dns he creado los archivos necesarios para configurar la zona directa y la zona inversa de abraham.test.
+
+He añadido los registros A de dns y negocio, los alias CNAME de www y ftp y los registros PTR para la resolución inversa.
+
+Desde el nodo controlador ejecuto el playbook:
+
+`ansible-playbook dns/dns.yml`
+
+Como se puede observar, todas las tareas se han ejecutado sin errores.
+
+![Provisionamiento DNS](capturas/04-ansible-dns.png)
+
+Para comprobar el funcionamiento del servidor he creado un fichero de pruebas con las consultas DNS y lo he ejecutado utilizando el comando dig.
+
+![Pruebas DNS](capturas/05-pruebas-dns.png)
+
+Los resultados muestran que tanto la resolución directa como la inversa funcionan correctamente.
