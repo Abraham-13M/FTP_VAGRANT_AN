@@ -140,3 +140,27 @@ Intento acceder al directorio /var/www/html, pero el servidor me devuelve el err
 Por ultimo, intento conectarme al servidor FTP de forma anonima y compruebo que el servidor rechaza la conexion mediante TLS.
 
 ![Acceso anonimo rechazado](capturas/19-acceso-anonimo.png)
+
+## Despliegue desde cero
+
+Para comprobar que la práctica se puede reproducir, he clonado el repositorio en otra carpeta y he creado las máquinas virtuales de nuevo.
+
+Antes de ejecutar `vagrant up`, es necesario crear un fichero llamado `vault_pass.txt` en la raíz del proyecto con la contraseña maestra de Ansible Vault. Este fichero no se incluye en GitHub por seguridad.
+
+Durante el despliegue tuve que corregir la sintaxis de requirements.yml, especificar una versión compatible de community.crypto y corregir el fichero de la contraseña de Vault.
+
+Finalmente consigo ejecutar automáticamente los tres playbooks desde el script ansible.sh.
+
+![Despliegue final](capturas/21-despliegue-final.png)
+
+Compruebo nuevamente el funcionamiento de Ansible y de los servicios DNS, web y FTP.
+
+![Comprobaciones finales](capturas/22-comprobaciones-finales.png)
+
+## Conclusion
+
+Con esta práctica he aprendido a utilizar Vagrant y Ansible para crear máquinas virtuales y configurar diferentes servicios de forma automática.
+
+También he aprendido a configurar un servidor FTP seguro mediante TLS, gestionar los permisos de los usuarios y utilizar Ansible Vault para proteger las contraseñas.
+
+Durante la práctica me he encontrado con varios errores de configuración, resolución DNS y autenticación que he ido solucionando hasta conseguir que todos los servicios funcionen correctamente.
