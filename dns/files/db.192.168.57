@@ -1,0 +1,13 @@
+$TTL 86400
+@   IN  SOA dns.abraham.test. admin.abraham.test. (
+        2026112301
+        3600
+        1800
+        604800
+        86400
+)
+
+@   IN  NS      dns.abraham.test.
+
+5   IN  PTR     dns.abraham.test.
+7   IN  PTR     negocio.abraham.test.
