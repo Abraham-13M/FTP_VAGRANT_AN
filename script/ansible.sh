@@ -29,10 +29,16 @@ chown -R vagrant:vagrant dns
 
  cp -vrf /vagrant/web .
  chown -R vagrant:vagrant web
-# cp -vrf /vagrant/ftp .
+ cp -vrf /vagrant/ftp .
+ chown -R vagrant:vagrant ftp
 
-# ansible-galaxy collection install -r requirements.yml
+# Instalar dependencias de Ansible
+runuser -u vagrant -- ansible-galaxy collection install -r requirements.yml
 
-# ansible-playbook dns/dns.yml
-# ansible-playbook web/web.yml
-# ansible-playbook ftp/ftp.yml
+# Copiar la contraseña de Vault
+install -m 600 -o vagrant -g vagrant /vagrant/vault_pass.txt /home/vagrant/.vault_pass.txt
+
+# Provisionar los servidores
+runuser -u vagrant -- ansible-playbook dns/dns.yml
+runuser -u vagrant -- ansible-playbook web/web.yml
+runuser -u vagrant -- ansible-playbook ftp/ftp.yml --vault-password-file /home/vagrant/.vault_pass.txt
