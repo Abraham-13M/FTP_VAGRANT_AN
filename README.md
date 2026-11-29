@@ -26,3 +26,17 @@ He configurado tres máquinas virtuales utilizando Debian Bookworm.
 Una vez configurado el Vagrantfile, ejecuto `vagrant up` para crear las máquinas virtuales y `vagrant status` para comprobar su estado.
 
 ![Estado de las máquinas virtuales](capturas/01-vagrant-status.png)
+
+## Configuración de Ansible
+
+En el fichero `ansible.cfg` he configurado el usuario vagrant y el inventario que utilizará Ansible por defecto. También he desactivado la comprobación de identidad de los servidores SSH para facilitar las conexiones durante esta práctica.
+
+En `inventory.yml` he añadido las direcciones IP de los servidores dns y negocio, junto con la ruta de sus respectivas claves privadas.
+
+Desde el nodo controlador ejecuto `ansible-inventory --graph` para comprobar que Ansible reconoce las dos máquinas.
+
+![Inventario de Ansible](capturas/02-ansible-inventory.png)
+
+Después ejecuto `ansible all -m ping` para comprobar la conexión con los servidores. Como se puede observar, los dos devuelven pong, por lo que la conexión funciona correctamente.
+
+![Comprobación de Ansible](capturas/03-ansible-ping.png)
