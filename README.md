@@ -60,3 +60,17 @@ Para comprobar el funcionamiento del servidor he creado un fichero de pruebas co
 ![Pruebas DNS](capturas/05-pruebas-dns.png)
 
 Los resultados muestran que tanto la resolución directa como la inversa funcionan correctamente.
+
+## Provisionamiento del servidor web
+
+Para el servidor web he utilizado Apache2, que se encuentra en la máquina negocio con la dirección IP 192.168.57.7.
+
+He creado una página HTML sencilla y un playbook que instala Apache, copia la página al directorio /var/www/html y habilita el servicio.
+
+Ejecuto el playbook desde el nodo controlador y compruebo que no se producen errores.
+
+![Provisionamiento web](capturas/06-ansible-web.png)
+
+También he creado un script de pruebas que utiliza curl para comprobar que el servidor devuelve correctamente el contenido de la página.
+
+![Prueba con curl](capturas/07-pruebas-web.png)
