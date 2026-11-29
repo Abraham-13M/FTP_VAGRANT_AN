@@ -1,0 +1,6 @@
+@192.168.57.5 dns.abraham.test A
+@192.168.57.5 negocio.abraham.test A
+@192.168.57.5 www.abraham.test CNAME
+@192.168.57.5 ftp.abraham.test CNAME
+@192.168.57.5 5.57.168.192.in-addr.arpa PTR
+@192.168.57.5 7.57.168.192.in-addr.arpa PTR
