@@ -84,3 +84,59 @@ Compruebo mediante nslookup que www.abraham.test apunta correctamente al servido
 Finalmente accedo desde el navegador a www.abraham.test y compruebo que se muestra la página web que he creado.
 
 ![Acceso al servidor web](capturas/09-web-navegador.png)
+
+## Provisionamiento del servidor FTP
+
+Para configurar el servidor FTP he utilizado vsftpd. He creado los usuarios ana y juan, configurado sus permisos y utilizado Ansible Vault para almacenar los hashes de sus contraseñas de forma cifrada.
+
+![Archivo cifrado con Ansible Vault](capturas/10-ansible-vault.png)
+
+Después ejecuto el playbook para instalar y configurar el servidor FTP, incluyendo la generación de un certificado autofirmado.
+
+![Provisionamiento FTP](capturas/11-ansible-ftp.png)
+
+### Problema durante la configuración
+
+Aunque el playbook terminó sin errores, al comprobar el estado de vsftpd vi que el servicio no estaba activo.
+
+Para solucionarlo cambié el formato de los saltos de línea de los archivos de configuración de CRLF a LF y volví a ejecutar el playbook.
+
+Finalmente compruebo que el servicio está activo, el puerto está abierto y los usuarios pertenecen a los grupos correspondientes.
+
+![Comprobacion del servidor FTP](capturas/12-comprobacion-ftp.png)
+
+### Pruebas con FileZilla
+
+Para comprobar el funcionamiento del servidor FTP utilizo FileZilla y me conecto a ftp.abraham.test mediante FTP explícito sobre TLS.
+
+Al conectarme aparece el certificado autofirmado que he generado mediante Ansible.
+
+![Certificado TLS](capturas/13-certificado-tls.png)
+
+Me conecto con el usuario ana y compruebo que puedo acceder al directorio /var/www/html.
+
+![Conexion de ana](capturas/14-conexion-ana.png)
+
+A continuación, modifico una copia del archivo index.html y la subo mediante FileZilla, sobrescribiendo el archivo que se encuentra en el servidor.
+
+![Subida del archivo](capturas/15-subida-ftp-ana.png)
+
+Finalmente accedo desde el navegador a www.abraham.test y compruebo que los cambios se muestran correctamente.
+
+![Pagina web modificada](capturas/16-web-modificada-ftp.png)
+
+### Pruebas con el usuario juan
+
+Me conecto mediante FileZilla con el usuario juan y compruebo que solamente tiene acceso a su directorio personal.
+
+![Conexion de juan](capturas/17-conexion-juan.png)
+
+Intento acceder al directorio /var/www/html, pero el servidor me devuelve el error 550, por lo que compruebo que el enjaulamiento funciona correctamente.
+
+![Enjaulamiento de juan](capturas/18-enjaulamiento-juan.png)
+
+### Comprobacion del acceso anonimo
+
+Por ultimo, intento conectarme al servidor FTP de forma anonima y compruebo que el servidor rechaza la conexion mediante TLS.
+
+![Acceso anonimo rechazado](capturas/19-acceso-anonimo.png)
