@@ -74,3 +74,13 @@ Ejecuto el playbook desde el nodo controlador y compruebo que no se producen err
 También he creado un script de pruebas que utiliza curl para comprobar que el servidor devuelve correctamente el contenido de la página.
 
 ![Prueba con curl](capturas/07-pruebas-web.png)
+
+Para acceder a la página mediante el nombre de dominio, he configurado como DNS preferido de Windows la dirección 192.168.57.5.
+
+Compruebo mediante nslookup que www.abraham.test apunta correctamente al servidor negocio.
+
+![Resolución del dominio](capturas/08-nslookup-web.png)
+
+Finalmente accedo desde el navegador a www.abraham.test y compruebo que se muestra la página web que he creado.
+
+![Acceso al servidor web](capturas/09-web-navegador.png)
